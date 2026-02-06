@@ -10,7 +10,8 @@ Une librairie JavaScript ultra-simple pour créer des bots Discord facilement av
 - 🎯 **Support complet** - Tous les types de paramètres Discord
 - 📝 **Sous-commandes** - Support des sous-commandes et groupes
 - 🔍 **Autocomplete** - Suggestions automatiques pour vos commandes
-- 💡 **Type-safe** - Gestion propre des interactions
+- �️ **Composants d'affichage** - Création d'interfaces riches et interactives
+- �💡 **Type-safe** - Gestion propre des interactions
 
 ## 📦 Installation
 
@@ -312,6 +313,88 @@ bot.command('manage')
   });
 ```
 
+### 🖼️ Composants d'Affichage
+
+Créez des interfaces riches avec les composants d'affichage.
+
+> [!IMPORTANT]
+> Pour afficher ces composants, vous devez ajouter le flag `1 << 15` (Suppress Notifications) pour certains types de rendus (comme les messages silencieux) ou selon les besoins de votre implémentation.
+
+#### TextDisplay & Section
+
+```javascript
+import { TextDisplay, Section, Button } from './index.js';
+
+bot.command('profile')
+  .description('Afficher le profil')
+  .onExecute(async (interaction) => {
+    const section = new Section()
+      .addTextDisplay(new TextDisplay().content('# Mon Profil'))
+      .addTextDisplay(new TextDisplay().content('Voici mes informations...'))
+      // Max 3 TextDisplay par Section
+      .setButtonAccessory(
+        new Button()
+          .primary()
+          .label('Modifier')
+          .customId('edit_profile')
+      );
+      
+    await interaction.reply({ 
+      components: [section],
+      flags: 1 << 15 
+    });
+  });
+```
+
+#### Container
+
+Regroupez vos composants dans un conteneur stylisé.
+
+```javascript
+import { Container, Separator } from './index.js';
+
+const container = new Container()
+  .accentColor('#ff0000')
+  .addTextDisplay(new TextDisplay().content('**Titre Principal**'))
+  .addSeparator(new Separator())
+  .addSection(new Section().addTextDisplay(new TextDisplay().content('Contenu...')));
+```
+
+#### Media Gallery
+
+Affichez une galerie d'images.
+
+```javascript
+import { MediaGallery, MediaGalleryItem } from './index.js';
+
+const gallery = new MediaGallery()
+  .addItem(new MediaGalleryItem().url('https://example.com/image1.png'))
+  .addItem(new MediaGalleryItem().url('https://example.com/image2.png'));
+```
+
+### 🖱️ Interactions de Composants
+
+Gérez les clics sur les boutons, menus déroulants et modales.
+
+```javascript
+// Boutons
+bot.onButton('start_game', async (interaction) => {
+  await interaction.reply({ content: 'Jeu démarré!', flags: 64 });
+});
+
+// Menus de sélection
+bot.onSelectMenu('choose_class', async (interaction) => {
+  const choice = interaction.values[0];
+  await interaction.reply(`Classe choisie: ${choice}`);
+});
+
+// Modales
+bot.onModal('feedback_form', async (interaction) => {
+  const feedback = interaction.fields.getTextInputValue('feedback_text');
+  await interaction.reply('Merci pour votre retour!');
+});
+```
+
 ### Événements
 
 ```javascript
@@ -346,6 +429,9 @@ createBot(options)
   .start()                 
   .setToken(token)         
   .setGuildId(id)          
+  .onButton(id, handler)
+  .onSelectMenu(id, handler)
+  .onModal(id, handler)
   .getClient()             
 ```
 
@@ -389,6 +475,8 @@ Consultez le dossier `examples/` pour des exemples complets:
 
 - **`basic-bot.js`** - Bot basique avec commandes simples
 - **`advanced-commands.js`** - Exemples avancés avec toutes les fonctionnalités
+- **`display-components-bot.js`** - Démonstration des composants d'affichage
+- **`giveaway-bot.js`** - Bot de giveaway complet utilisant les nouveaux composants
 
 ## 🔑 Obtenir un Token Discord
 
