@@ -1,4 +1,4 @@
-# 🤖 Discord Bot Maker
+# 🤖 DisCode
 
 Une librairie JavaScript ultra-simple pour créer des bots Discord facilement avec une API fluide et intuitive.
 
