@@ -1,0 +1,32 @@
+{
+    "name": "discord-bot-maker",
+    "version": "1.0.0",
+    "description": "Une librairie JavaScript ultra-simple pour créer des bots Discord facilement",
+    "main": "index.js",
+    "type": "module",
+    "scripts": {
+        "example:basic": "node examples/basic-bot.js",
+        "example:advanced": "node examples/advanced-commands.js",
+        "example:components": "node examples/components-bot.js",
+        "example:display": "node examples/display-components-bot.js",
+        "example:features": "node examples/advanced-features-bot.js",
+        "example:commands": "node examples/advanced-commands.js",
+        "example:giveaway": "node examples/giveaway-bot.js"
+    },
+    "keywords": [
+        "discord",
+        "bot",
+        "discord-bot",
+        "slash-commands",
+        "discord.js"
+    ],
+    "author": "Metaloul",
+    "license": "MIT",
+    "peerDependencies": {
+        "discord.js": "^14.0.0"
+    },
+    "devDependencies": {
+        "discord.js": "^14.14.1",
+        "dotenv": "^16.4.1"
+    }
+}
